@@ -40,6 +40,20 @@ import {
   to = aws_lb_target_group.test
 }
 
+resource "aws_lb_target_group_attachment" "example" {
+  target_group_arn = aws_lb_target_group.test.arn
+  target_id        = aws_instance.example.id
+  port             = 8080
+}
+
+import {
+  to = aws_lb_target_group_attachment.example
+  identity = {
+    target_group_arn = aws_lb_target_group.test.arn
+    target_id        = aws_instance.example.id
+    port             = 8080
+  }
+}
 
 resource "aws_security_group" "import" {
   name        = "apache-sg"
